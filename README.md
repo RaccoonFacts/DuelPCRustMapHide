@@ -6,7 +6,7 @@
 
 Hides your Rust map on your stream PC the moment you open it on your gaming PC — through a **direct wired serial link** between two Arduino boards, one per machine. No software on the stream PC other than OBS. No USB-TTL adapters to configure. The gaming PC app talks to an Arduino Uno over USB; that Uno relays commands over three wires to an Arduino Leonardo plugged into the stream PC, which appears as a USB keyboard and taps F13/F14 to trigger your OBS scene switch.
 
-Made by **RaccoonFacts**.
+
 
 ---
 
