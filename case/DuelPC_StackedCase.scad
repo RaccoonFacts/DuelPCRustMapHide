@@ -99,20 +99,27 @@ module lid() {
     }
 }
 
-// ── assembly layout (comment out what you don't need) ───────────
+// ── part selector ────────────────────────────────────────────────
+// PART controls what is rendered (for per-STL export):
+//   0 = tray only        (print 2)
+//   1 = standoff only    (print 4)
+//   2 = lid only         (optional, print 1)
+//   3 = full layout      (all parts arranged for a single print)
+PART = 3;
 
-// Bottom tray — Gaming PC (Uno)
-board_tray(usb_cutout = true);
+if (PART == 0) board_tray(usb_cutout = true);
 
-// Top tray — Stream PC (Leonardo), offset for preview
-translate([0, OUTER_D + 10, 0])
+else if (PART == 1) tier_standoff();
+
+else if (PART == 2) lid();
+
+else {
+    // Full layout — two trays + 4 standoffs in a flat arrangement
     board_tray(usb_cutout = true);
-
-// Four mid-tier standoffs
-for (h = HOLES)
-    translate([WALL + GAP + h[0] + (OUTER_W + 10), WALL + GAP + h[1], 0])
-        tier_standoff();
-
-// Lid (optional, uncomment to include in print layout)
-// translate([0, 2 * (OUTER_D + 10), 0])
-//     lid();
+    translate([0, OUTER_D + 8, 0])
+        board_tray(usb_cutout = true);
+    for (i = [0:3])
+        translate([OUTER_W + 8 + (i % 2) * (STANDOFF_OD + 4),
+                   (i / 2) * (STANDOFF_OD + 4), 0])
+            tier_standoff();
+}
