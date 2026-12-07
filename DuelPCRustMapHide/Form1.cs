@@ -335,10 +335,12 @@ namespace DuelPCRustMapHide
             if (!_link.IsOpen && !ToggleConnect()) return;
 
             _verifying = true;
+            _cbPort.Enabled = false;   // freeze port selection for the duration of the handshake
             _lblStatus.Text = "HANDSHAKE";
             UiLog(">> HANDSHAKE SENT TO LEONARDO...");
             bool ok = await _link.VerifyAsync(1500);
             _verifying = false;
+            _cbPort.Enabled = true;
 
             SetVerified(ok);
             if (ok) UiLog("<< LEONARDO ANSWERED. TEST LINE TYPED ON STREAM PC. VERIFIED!");

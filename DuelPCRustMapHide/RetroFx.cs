@@ -341,6 +341,8 @@ namespace DuelPCRustMapHide
     /// <summary>Owner-drawn dark dropdown.</summary>
     internal sealed class RetroCombo : ComboBox
     {
+        private const int WM_MOUSEWHEEL = 0x020A;
+
         public RetroCombo()
         {
             DropDownStyle = ComboBoxStyle.DropDownList;
@@ -351,6 +353,14 @@ namespace DuelPCRustMapHide
             Font = Neon.Mono(13);
             ItemHeight = 18;
             MaxDropDownItems = 14;
+        }
+
+        // Swallow scroll wheel unless the user explicitly opened the dropdown —
+        // prevents accidental port changes when the mouse drifts over the combo.
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_MOUSEWHEEL && !DroppedDown) return;
+            base.WndProc(ref m);
         }
 
         protected override void OnDrawItem(DrawItemEventArgs e)
