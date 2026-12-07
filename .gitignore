@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Inno Setup output
+installer/Output/
+
+# User settings
+*.settings.xml
+appsettings.local.*
